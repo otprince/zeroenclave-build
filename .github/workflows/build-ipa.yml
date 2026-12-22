@@ -12,6 +12,9 @@ on:
         options:
           - Release
           - Debug
+      xcode:
+        description: "使用的 Xcode 版本（26.0 ~ 26.6，可留空用默认）"
+        default: "26.3"
 
 jobs:
   ipa:
@@ -20,10 +23,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 检查 Xcode 版本（需要 26 及以上）
+      - name: 选择 Xcode
+        env:
+          WANT: ${{ inputs.xcode }}
         run: |
-          if ls -d /Applications/Xcode_26*.app >/dev/null 2>&1; then
-            sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          if [ -n "$WANT" ] && [ -d "/Applications/Xcode_${WANT}.app" ]; then
+            sudo xcode-select -s "/Applications/Xcode_${WANT}.app"
+          elif [ -n "$WANT" ] && [ -d "/Applications/Xcode_${WANT}.0.app" ]; then
+            sudo xcode-select -s "/Applications/Xcode_${WANT}.0.app"
+          else
+            sudo xcode-select -s /Applications/Xcode.app
           fi
           xcodebuild -version
           ls /Applications | grep -i '^Xcode' || true
