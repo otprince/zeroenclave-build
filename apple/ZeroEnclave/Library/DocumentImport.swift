@@ -61,7 +61,7 @@ struct PickedFileSource: ImportSource {
     /// Types that say nothing about the file: every type conforms to `.item`, so only an exact
     /// match means "no idea what this is".
     private static func isGeneric(_ type: UTType) -> Bool {
-        type == .data || type == .item || type == .content || type == .file
+        type == .data || type == .item || type == .content
     }
 
     /// Removes a picked copy, but never a file the user keeps: only paths inside the app's own
