@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- Without this key iOS treats the app as unable to open documents in place, and the
+	     Files picker hands nothing back. -->
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera takes photos and videos directly into your encrypted vault. Nothing is saved to your photo library.</string>
 	<key>NSFaceIDUsageDescription</key>

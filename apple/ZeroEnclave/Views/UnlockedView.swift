@@ -187,15 +187,6 @@ struct UnlockedView: View {
         }
         .onChange(of: fileImports.pendingURLs) { startPendingFileImport() }
         .onChange(of: importer.isRunning) { _, running in if !running { startPendingFileImport() } }
-        .alert(
-            "Import failed",
-            isPresented: Binding(
-                get: { fileImports.failure != nil }, set: { if !$0 { fileImports.failure = nil } })
-        ) {
-            Button("OK") {}
-        } message: {
-            Text(fileImports.failure ?? "")
-        }
         // The import starts only after the picker is fully dismissed: a quick import would
         // otherwise present its result sheet during the dismissal and break the presentation state.
         .fullScreenCover(

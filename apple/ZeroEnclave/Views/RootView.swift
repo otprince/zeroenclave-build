@@ -1,6 +1,5 @@
 import SwiftUI
 import UIKit
-import UniformTypeIdentifiers
 
 struct RootView: View {
     let vault: VaultService
@@ -17,11 +16,17 @@ struct RootView: View {
             Theme.canvas.ignoresSafeArea()
             content
         }
-        .fileImporter(
+        .sheet(
             isPresented: Binding(
-                get: { fileImports.isPresenting }, set: { fileImports.isPresenting = $0 }),
-            allowedContentTypes: [.pdf], allowsMultipleSelection: true
-        ) { fileImports.receive($0) }
+                get: { fileImports.isPresenting },
+                set: { if !$0 { fileImports.cancel() } })
+        ) {
+            PDFDocumentPicker(
+                onPicked: { fileImports.receive($0) },
+                onCancel: { fileImports.cancel() })
+                .ignoresSafeArea()
+                .privacyCover()
+        }
         .onChange(of: fileImports.isPresenting) { _, presenting in
             // Browsing Files counts as activity: the user is working in the app, not away from it.
             if presenting { vault.noteActivity() }
