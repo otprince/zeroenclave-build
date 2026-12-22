@@ -1,0 +1,80 @@
+name: Build unsigned IPA
+
+# 放在你 fork 仓库的 .github/workflows/build-ipa.yml
+# 手动触发：Actions -> Build unsigned IPA -> Run workflow
+on:
+  workflow_dispatch:
+    inputs:
+      configuration:
+        description: "构建配置（Release 更流畅，Debug 带调试条件）"
+        type: choice
+        default: Release
+        options:
+          - Release
+          - Debug
+
+jobs:
+  ipa:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 检查 Xcode 版本（需要 26 及以上）
+        run: |
+          if ls -d /Applications/Xcode_26*.app >/dev/null 2>&1; then
+            sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          fi
+          xcodebuild -version
+          ls /Applications | grep -i '^Xcode' || true
+
+      - name: 安装 Rust 与 iOS 编译目标
+        run: |
+          curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain stable
+          . "$HOME/.cargo/env"
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+
+      - name: 编译 Rust 核心并生成 XCFramework
+        run: |
+          . "$HOME/.cargo/env"
+          # ios-dev 关掉 LTO，构建快很多；想完全对齐商店版可改成 ZE_PROFILE=release
+          ZE_PROFILE=ios-dev bash bindings/build-xcframework.sh
+
+      - name: 归档 App（不签名）
+        env:
+          CONFIG: ${{ inputs.configuration }}
+        run: |
+          cd apple
+          xcodebuild archive \
+            -project ZeroEnclave.xcodeproj \
+            -scheme ZeroEnclave \
+            -configuration "${CONFIG:-Release}" \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$GITHUB_WORKSPACE/build/ZeroEnclave.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_ENTITLEMENTS="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            DEVELOPMENT_TEAM=""
+
+      - name: 打包成未签名 IPA
+        run: |
+          set -euo pipefail
+          APP="$GITHUB_WORKSPACE/build/ZeroEnclave.xcarchive/Products/Applications/ZeroEnclave.app"
+          test -d "$APP"
+          rm -rf "$GITHUB_WORKSPACE/build/Payload"
+          mkdir -p "$GITHUB_WORKSPACE/build/Payload"
+          cp -R "$APP" "$GITHUB_WORKSPACE/build/Payload/"
+          rm -rf "$GITHUB_WORKSPACE/build/Payload/ZeroEnclave.app/_CodeSignature" \
+                 "$GITHUB_WORKSPACE/build/Payload/ZeroEnclave.app/embedded.mobileprovision"
+          cd "$GITHUB_WORKSPACE/build"
+          ditto -c -k --sequesterRsrc --keepParent Payload ZeroEnclave-unsigned.ipa
+          ls -lh ZeroEnclave-unsigned.ipa
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZeroEnclave-unsigned-ipa
+          path: build/ZeroEnclave-unsigned.ipa
+          if-no-files-found: error

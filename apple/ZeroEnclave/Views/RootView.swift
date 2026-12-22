@@ -1,0 +1,59 @@
+import SwiftUI
+import UIKit
+
+struct RootView: View {
+    let vault: VaultService
+    @Environment(\.scenePhase) private var scenePhase
+    #if ZE_LINK
+        @Environment(LinkService.self) private var link
+    #endif
+
+    var body: some View {
+        ZStack {
+            Theme.canvas.ignoresSafeArea()
+            content
+        }
+        .privacyCover(isEnabled: vault.state.needsPrivacyCover)
+        .tint(Theme.mint)
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { vault.lockIfNeeded() }
+            #if ZE_LINK
+                // Passes run while the app is open, one more after it closes; iCloud finishes
+                // uploads on its own.
+                if phase == .active { link.start() } else if phase == .background { link.finishInBackground() }
+            #endif
+        }
+        #if ZE_LINK
+            .onChange(of: vault.isUnlocked) { _, unlocked in
+                if !unlocked { link.vaultLocked() }
+                link.trigger()
+            }
+            .task { link.start() }
+        #endif
+        .onReceive(
+            NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)
+        ) { _ in
+            vault.lockIfNeeded()
+        }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch vault.state {
+        case .noVault:
+            WelcomeView(vault: vault)
+        case .onboarding:
+            OnboardingView(vault: vault)
+        case .recoveryKeyReview:
+            RecoveryKeyView(recoveryKey: vault.pendingRecoveryKey ?? "") {
+                vault.acknowledgeRecoveryKey()
+                vault.finishOnboarding()
+            }
+        case .locked:
+            UnlockView(vault: vault)
+        case .unlocked:
+            UnlockedView(vault: vault)
+                .onAnyTouch { vault.noteActivity() }
+        }
+    }
+}
