@@ -2,6 +2,7 @@
 name: Publish IPA Release
 
 on:
+workflow_dispatch:
   workflow_run:
     workflows:
       - Build Private Vault community IPA
