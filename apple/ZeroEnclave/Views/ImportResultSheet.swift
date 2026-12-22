@@ -18,6 +18,16 @@ struct ImportResultSheet: View {
                         Notice("\(summary.failed) items could not be imported.", tone: .warning)
                     }
                 }
+                if let firstError = summary.firstError {
+                    Section {
+                        Text(firstError)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .textSelection(.enabled)
+                    } header: {
+                        Text("Details")
+                    }
+                }
                 if !summary.assetIdentifiers.isEmpty {
                     Section {
                         Toggle("Delete originals after import", isOn: $deleteOriginals)

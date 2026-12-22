@@ -62,7 +62,7 @@ struct ImportPipeline: Sendable {
         } else if type.conforms(to: .pdf) {
             kind = .document
             meta.mime = "application/pdf"
-            let rendered = try DocumentPDF.thumbnails(CGPDFDocument(url as CFURL))
+            let rendered = DocumentPDF.thumbnails(CGPDFDocument(url as CFURL), file: url)
             meta.pages = rendered.pages
             small = rendered.small
             large = rendered.large
@@ -80,7 +80,7 @@ struct ImportPipeline: Sendable {
     /// A scanned PDF from memory; no plaintext file is written.
     private func importScan(_ scan: ScannedDocumentSource) throws -> String {
         guard let provider = CGDataProvider(data: scan.pdf as CFData) else { throw ThumbnailError.unreadable }
-        let rendered = try DocumentPDF.thumbnails(CGPDFDocument(provider))
+        let rendered = DocumentPDF.thumbnails(CGPDFDocument(provider))
         let meta = ItemMeta(
             filename: scan.name, created: nil, imported: Self.nowMs(), mime: "application/pdf",
             width: nil, height: nil, duration: nil, size: UInt64(scan.pdf.count), pages: rendered.pages)

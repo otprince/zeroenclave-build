@@ -12,13 +12,15 @@ final class ImportCoordinator {
         var assetIdentifiers: [String] = []
         /// Some items came from the Files app, where their originals stay.
         var fromFiles = false
+        /// First failure, verbatim: what went wrong beats "1 item could not be imported".
+        var firstError: String?
     }
 
     static let maxConcurrent = 3
 
     private enum Outcome: Sendable {
         case imported(assetIdentifier: String?, itemID: String)
-        case failed
+        case failed(String)
         case locked
         case cancelled
     }
@@ -89,8 +91,9 @@ final class ImportCoordinator {
                     } else {
                         await store.reload()
                     }
-                case .failed:
+                case .failed(let message):
                     result.failed += 1
+                    if result.firstError == nil { result.firstError = message }
                     done += 1
                 case .locked:
                     lockedOut = true
@@ -124,7 +127,16 @@ final class ImportCoordinator {
         } catch is CancellationError {
             return .cancelled
         } catch {
-            return Task.isCancelled ? .cancelled : .failed
+            return Task.isCancelled ? .cancelled : .failed(Self.message(for: error))
         }
+    }
+
+    /// Reads like the enum case of the core error, e.g. "ReadOnly" or "unreadable".
+    private nonisolated static func message(for error: Error) -> String {
+        if let described = (error as? LocalizedError)?.errorDescription, !described.isEmpty {
+            return described
+        }
+        let text = String(describing: error)
+        return text.isEmpty ? String(describing: type(of: error)) : text
     }
 }

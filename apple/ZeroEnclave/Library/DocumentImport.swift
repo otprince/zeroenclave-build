@@ -90,19 +90,57 @@ enum DocumentPDF {
         return String(localized: "Scan \(safe)") + ".pdf"
     }
 
-    /// Page count and JPEG thumbnails of the first page. A PDF locked with an open password
-    /// cannot be rendered; it gets a neutral placeholder instead.
-    static func thumbnails(_ document: CGPDFDocument?) throws -> (pages: UInt64?, small: Data, large: Data) {
-        guard let document else { throw ThumbnailError.unreadable }
-        let pages = UInt64(document.numberOfPages)
-        guard document.isUnlocked, let page = document.page(at: 1) else {
-            return (pages > 0 ? pages : nil, try placeholder(ThumbnailGenerator.smallSide),
-                try placeholder(ThumbnailGenerator.largeSide))
+    /// Page count and JPEG thumbnails of the first page, never throwing.
+    ///
+    /// A preview is not the document: a locked PDF, a file Core Graphics refuses to parse or a
+    /// page that cannot be rasterised must not fail the import. The vault stores the bytes and
+    /// shows a neutral placeholder; PDFKit gets a second chance before the placeholder is used.
+    static func thumbnails(
+        _ document: CGPDFDocument?, file: URL? = nil
+    ) -> (pages: UInt64?, small: Data, large: Data) {
+        var pages = document.map { UInt64($0.numberOfPages) }
+        if let document, document.isUnlocked, let page = document.page(at: 1),
+            let small = try? render(page, maxPixel: ThumbnailGenerator.smallSide),
+            let large = try? render(page, maxPixel: ThumbnailGenerator.largeSide)
+        {
+            return (pages, small, large)
+        }
+        // PDFKit reads files Core Graphics gives up on.
+        if let file, let kit = PDFDocument(url: file), let page = kit.page(at: 0) {
+            if pages == nil || pages == 0 { pages = UInt64(kit.pageCount) }
+            if let small = jpeg(from: page, maxPixel: ThumbnailGenerator.smallSide),
+                let large = jpeg(from: page, maxPixel: ThumbnailGenerator.largeSide)
+            {
+                return (pages, small, large)
+            }
         }
         return (
-            pages, try render(page, maxPixel: ThumbnailGenerator.smallSide),
-            try render(page, maxPixel: ThumbnailGenerator.largeSide)
+            (pages ?? 0) > 0 ? pages : nil, placeholderData(ThumbnailGenerator.smallSide),
+            placeholderData(ThumbnailGenerator.largeSide)
         )
+    }
+
+    /// Renders one PDFKit page into a JPEG thumbnail.
+    private static func jpeg(from page: PDFPage, maxPixel: Int) -> Data? {
+        let box = page.bounds(for: .cropBox)
+        guard box.width > 0, box.height > 0 else { return nil }
+        let scale = CGFloat(maxPixel) / max(box.width, box.height)
+        let size = CGSize(width: (box.width * scale).rounded(), height: (box.height * scale).rounded())
+        return page.thumbnail(of: size, for: .cropBox).jpegData(compressionQuality: 0.8)
+    }
+
+    /// Placeholder that can never fail; the plain grey one is only a last resort.
+    private static func placeholderData(_ maxPixel: Int) -> Data {
+        if let data = try? placeholder(maxPixel) { return data }
+        let size = CGSize(width: (CGFloat(maxPixel) / 1.414).rounded(), height: CGFloat(maxPixel))
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let image = UIGraphicsImageRenderer(size: size, format: format).image { context in
+            UIColor(white: 0.94, alpha: 1).setFill()
+            context.fill(CGRect(origin: .zero, size: size))
+        }
+        return image.jpegData(compressionQuality: 0.7) ?? Data()
     }
 
     private static func render(_ page: CGPDFPage, maxPixel: Int) throws -> Data {
