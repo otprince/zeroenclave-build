@@ -2,11 +2,11 @@ import Foundation
 import Observation
 import UniformTypeIdentifiers
 
-/// Owns the Files picker request above the vault's unlocked screen.
+/// Coordinates a Files pick for the vault.
 ///
-/// The picker is presented by `RootView` (it outlives lock and unlock) and is a plain
-/// `UIDocumentPickerViewController`, so neither a lock nor a SwiftUI presentation teardown can
-/// leave it on screen with a dead "Open" button.
+/// The picker itself is presented by `DocumentPickerHost` straight onto whatever is on screen, so
+/// neither a lock nor a SwiftUI presentation teardown can leave it up with a dead "Open" button.
+/// `isPresenting` is the one signal `RootView` watches to open it.
 @Observable
 final class FileImportQueue {
     /// Where a pick lands: a folder in Documents, or an album in the library.
@@ -15,10 +15,10 @@ final class FileImportQueue {
         case media(albumID: String?)
     }
 
-    /// Drives the picker sheet in `RootView`.
+    /// Set once the picker should open; cleared when it comes back.
     var isPresenting = false
-    /// What the picker that is (or is about to be) up is for. Kept while the sheet is dismissing
-    /// so the picker never reconfigures mid-flight; replaced by the next `request`.
+    /// What the picker is for. Kept until the pick comes back, so the picker is never reconfigured
+    /// mid-flight.
     private(set) var target: Target?
     /// Picked but not imported yet, because the picker returned while the vault was locked.
     private(set) var pendingURLs: [URL] = []
@@ -31,9 +31,9 @@ final class FileImportQueue {
     func request(_ target: Target) {
         guard !isPresenting else { return }
         self.target = target
-        // The button that asks usually sits in a menu that is still dismissing; presenting in the
-        // same run loop can hand the picker a presentation that never gets its confirmation.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { [weak self] in
+        // The button that asks sits in a menu that is still dismissing; presenting during that
+        // dismissal hands the picker a presentation that never finishes. One short beat is enough.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
             self?.isPresenting = true
         }
     }
