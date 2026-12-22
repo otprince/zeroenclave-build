@@ -3,6 +3,8 @@ import SwiftUI
 /// The gallery of the unlocked vault.
 struct UnlockedView: View {
     let vault: VaultService
+    /// Files picker requests; `RootView` presents the picker so a lock cannot orphan it.
+    let fileImports: FileImportQueue
 
     private enum Section: Hashable { case photos, documents, albums, trash, settings }
 
@@ -40,12 +42,11 @@ struct UnlockedView: View {
     @State private var viewingDocument: DocumentTarget?
     @State private var showScanner = false
     @State private var scannedPDF: Data?
-    @State private var showFileImporter = false
     @State private var showAddToFolder = false
     /// Open folder levels of the Documents tab, for the path bar.
     @State private var documentsPath: [FolderRoute] = []
     @State private var albumsPath = NavigationPath()
-    /// Folder that receives the scanned or imported documents; nil for none.
+    /// Folder that receives the next scan; nil for none.
     @State private var importFolderID: String?
     @State private var nameRequest: NameRequest?
     @State private var settingsPath = NavigationPath()
@@ -57,8 +58,9 @@ struct UnlockedView: View {
     /// The read-only notice is shown once per unlock unless the user confirms the files.
     @State private var readOnlyNoticeDismissed = false
 
-    init(vault: VaultService) {
+    init(vault: VaultService, fileImports: FileImportQueue) {
         self.vault = vault
+        self.fileImports = fileImports
         let store = LibraryStore(vault: vault)
         _store = State(initialValue: store)
         _importer = State(initialValue: ImportCoordinator(vault: vault, store: store))
@@ -180,6 +182,19 @@ struct UnlockedView: View {
                     viewing = ViewerTarget(startID: first.id, albumID: nil)
                 }
             #endif
+            // A pick made while the vault was locked is imported now that it is open again.
+            startPendingFileImport()
+        }
+        .onChange(of: fileImports.pendingURLs) { startPendingFileImport() }
+        .onChange(of: importer.isRunning) { _, running in if !running { startPendingFileImport() } }
+        .alert(
+            "Import failed",
+            isPresented: Binding(
+                get: { fileImports.failure != nil }, set: { if !$0 { fileImports.failure = nil } })
+        ) {
+            Button("OK") {}
+        } message: {
+            Text(fileImports.failure ?? "")
         }
         // The import starts only after the picker is fully dismissed: a quick import would
         // otherwise present its result sheet during the dismissal and break the presentation state.
@@ -213,13 +228,6 @@ struct UnlockedView: View {
             }
             .ignoresSafeArea()
             .privacyCover()
-        }
-        .fileImporter(
-            isPresented: $showFileImporter, allowedContentTypes: [.pdf], allowsMultipleSelection: true
-        ) { result in
-            guard case .success(let urls) = result, !urls.isEmpty else { return }
-            importer.start(urls.map(PDFFileSource.init), albumID: importFolderID)
-            importFolderID = nil
         }
         .fullScreenCover(item: $viewingDocument) { target in
             DocumentViewer(store: store, itemID: target.id)
@@ -372,8 +380,7 @@ struct UnlockedView: View {
                 showScanner = true
             },
             onImportFiles: { folder in
-                importFolderID = folder
-                showFileImporter = true
+                fileImports.request(folderID: folder)
             },
             onOpen: { viewingDocument = DocumentTarget(id: $0.id) }, actions: documentActions,
             onNavigate: { target in
@@ -475,6 +482,13 @@ struct UnlockedView: View {
         pickedSources = []
         importer.start(sources, albumID: importAlbumID, reportSuccess: !fromCamera)
         importAlbumID = nil
+    }
+
+    /// Imports a Files pick that was made while the vault was locked, once it is open again.
+    private func startPendingFileImport() {
+        guard !importer.isRunning, !fileImports.pendingURLs.isEmpty else { return }
+        let pick = fileImports.takePending()
+        importer.start(pick.urls.map(PDFFileSource.init), albumID: pick.folderID)
     }
 
     @ViewBuilder

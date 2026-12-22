@@ -1,9 +1,13 @@
 import SwiftUI
 import UIKit
+import UniformTypeIdentifiers
 
 struct RootView: View {
     let vault: VaultService
     @Environment(\.scenePhase) private var scenePhase
+    /// The Files picker lives here, not in `UnlockedView`: a lock while the picker is open must
+    /// not tear its presentation down, or the picker keeps a dead "Open" button on screen.
+    @State private var fileImports = FileImportQueue()
     #if ZE_LINK
         @Environment(LinkService.self) private var link
     #endif
@@ -12,6 +16,15 @@ struct RootView: View {
         ZStack {
             Theme.canvas.ignoresSafeArea()
             content
+        }
+        .fileImporter(
+            isPresented: Binding(
+                get: { fileImports.isPresenting }, set: { fileImports.isPresenting = $0 }),
+            allowedContentTypes: [.pdf], allowsMultipleSelection: true
+        ) { fileImports.receive($0) }
+        .onChange(of: fileImports.isPresenting) { _, presenting in
+            // Browsing Files counts as activity: the user is working in the app, not away from it.
+            if presenting { vault.noteActivity() }
         }
         .privacyCover(isEnabled: vault.state.needsPrivacyCover)
         .tint(Theme.mint)
@@ -52,7 +65,7 @@ struct RootView: View {
         case .locked:
             UnlockView(vault: vault)
         case .unlocked:
-            UnlockedView(vault: vault)
+            UnlockedView(vault: vault, fileImports: fileImports)
                 .onAnyTouch { vault.noteActivity() }
         }
     }

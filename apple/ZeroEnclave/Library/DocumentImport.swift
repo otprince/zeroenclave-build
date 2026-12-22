@@ -15,11 +15,33 @@ struct PDFFileSource: ImportSource {
     func withFile<T: Sendable>(
         _ body: @escaping @Sendable (URL, UTType) async throws -> T
     ) async throws -> T {
+        // Files hands out security-scoped URLs. A file that already sits in the app's own
+        // container needs no scope, and asking for one just returns false.
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        let type = (try? url.resourceValues(forKeys: [.contentTypeKey]).contentType) ?? .pdf
+
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory),
+            !isDirectory.boolValue
+        else { throw ImportError.unsupported }
+
+        let type = Self.pdfType(of: url)
         guard type.conforms(to: .pdf) else { throw ImportError.unsupported }
         return try await body(url, type)
+    }
+
+    /// PDFs saved by WeChat or Safari often carry no ".pdf" suffix. The picker already filtered
+    /// for PDFs, so such a file is treated as one and the parser has the last word.
+    private static func pdfType(of url: URL) -> UTType {
+        if let type = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType,
+            type.conforms(to: .pdf)
+        {
+            return type
+        }
+        if let type = UTType(filenameExtension: url.pathExtension), type.conforms(to: .pdf) {
+            return type
+        }
+        return .pdf
     }
 }
 

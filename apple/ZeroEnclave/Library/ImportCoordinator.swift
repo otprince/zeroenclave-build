@@ -40,7 +40,13 @@ final class ImportCoordinator {
     /// With `albumID`, every imported item is also added to that album.
     /// Without `reportSuccess`, the summary is only set if an item failed.
     func start(_ sources: [any ImportSource], albumID: String? = nil, reportSuccess: Bool = true) {
-        guard !isRunning, !sources.isEmpty, case .unlocked(let handle) = vault.state else { return }
+        guard !sources.isEmpty else { return }
+        // Never drop a pick without a word: the unlock screen says why it did not run.
+        guard case .unlocked(let handle) = vault.state else {
+            vault.noteImportCancelledByLock()
+            return
+        }
+        guard !isRunning else { return }
         isRunning = true
         done = 0
         total = sources.count
