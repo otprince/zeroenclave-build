@@ -5,38 +5,48 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   unpack:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Extract and replace source
         run: |
           set -e
           ZIP="private-vault-community-source.zip"
           test -f "$ZIP"
+
           mkdir -p /tmp/community
           unzip -q "$ZIP" -d /tmp/community
+
           SRC="/tmp/community/zeroenclave-build-main"
           test -f "$SRC/Cargo.toml"
-          test -f "$SRC/apple/ZeroEnclave.xcodeproj/project.pbxproj"
 
           find . -mindepth 1 -maxdepth 1 \
             ! -name ".git" \
-            ! -name "$ZIP" \
             -exec rm -rf {} +
 
           cp -a "$SRC/." .
-          rm -f "$ZIP"
 
-      - name: Commit replacement
+      - name: Push replacement using token
+        env:
+          COMMUNITY_TOKEN: ${{ secrets.COMMUNITY_TOKEN }}
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add -A
           git commit -m "Install Private Vault community source"
-          git push
+
+          git remote set-url origin \
+            "https://x-access-token:${COMMUNITY_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+
+          git push origin HEAD:main
