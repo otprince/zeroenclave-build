@@ -2,8 +2,6 @@
 name: Publish IPA Release
 
 on:
-  workflow_dispatch:
-
   workflow_run:
     workflows:
       - Build Private Vault community IPA
@@ -16,7 +14,7 @@ permissions:
 
 jobs:
   publish:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -26,16 +24,17 @@ jobs:
           name: PrivateVault-community-unsigned-ipa
           path: ./ipa
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id || github.run_id }}
+          run-id: ${{ github.event.workflow_run.id }}
 
       - name: Locate IPA file
         id: locate
         run: |
           set -e
+
           IPA=$(find ./ipa -type f -name "*.ipa" | head -n 1)
 
           if [ -z "$IPA" ]; then
-            echo "No IPA file found"
+            echo "ERROR: No IPA file found"
             find ./ipa -maxdepth 4 -type f
             exit 1
           fi
@@ -46,10 +45,13 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: community-build-${{ github.run_number }}
-          name: Private Vault Community Build #${{ github.run_number }}
+          tag_name: community-build-${{ github.event.workflow_run.run_number }}
+          name: Private Vault Community Build #${{ github.event.workflow_run.run_number }}
           body: |
-            Automatically generated community IPA.
+            Automatically generated Private Vault community IPA.
+
+            Original build:
+            ${{ github.event.workflow_run.html_url }}
 
             This IPA is unsigned.
             Signing is required before installation.
