@@ -2,6 +2,13 @@
 name: Publish IPA Release
 
 on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: "Successful IPA build Run ID"
+        required: true
+        type: string
+
   workflow_run:
     workflows:
       - Build Private Vault community IPA
@@ -14,47 +21,70 @@ permissions:
 
 jobs:
   publish:
-    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success'
+
     runs-on: ubuntu-latest
 
     steps:
+      - name: Select source build
+        id: source
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_RUN_ID: ${{ inputs.build_run_id }}
+          AUTO_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            RUN_ID="$MANUAL_RUN_ID"
+          else
+            RUN_ID="$AUTO_RUN_ID"
+          fi
+
+          if [ -z "$RUN_ID" ]; then
+            echo "::error::Missing source build Run ID"
+            exit 1
+          fi
+
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+
       - name: Download all build artifacts
         uses: actions/download-artifact@v4
         with:
           path: ./downloaded
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ steps.source.outputs.run_id }}
 
-      - name: Find IPA file
-        id: find_ipa
+      - name: Locate IPA
+        id: locate
         shell: bash
         run: |
           set -e
 
-          echo "Downloaded artifact files:"
+          echo "Downloaded files:"
           find ./downloaded -type f
 
           IPA=$(find ./downloaded -type f -iname "*.ipa" | head -n 1)
 
           if [ -z "$IPA" ]; then
-            echo "::error::No IPA file found in build artifacts"
+            echo "::error::No IPA file found"
             exit 1
           fi
 
-          echo "Found IPA: $IPA"
-          echo "ipa_path=$IPA" >> "$GITHUB_OUTPUT"
+          echo "ipa=$IPA" >> "$GITHUB_OUTPUT"
 
-      - name: Publish IPA to GitHub Release
+      - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: community-build-${{ github.event.workflow_run.id }}
-          name: Private Vault Community Build ${{ github.event.workflow_run.run_number }}
+          tag_name: community-build-${{ steps.source.outputs.run_id }}
+          name: Private Vault Community Build ${{ steps.source.outputs.run_id }}
           body: |
             Automatically published community IPA.
 
-            Original build:
-            ${{ github.event.workflow_run.html_url }}
+            Source build Run ID:
+            ${{ steps.source.outputs.run_id }}
 
             This IPA is unsigned and requires signing before installation.
-          files: ${{ steps.find_ipa.outputs.ipa_path }}
+          files: ${{ steps.locate.outputs.ipa }}
           fail_on_unmatched_files: true
