@@ -19,6 +19,9 @@ struct PDFFileSource: ImportSource {
         // container needs no scope, and asking for one just returns false.
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+        // The picker copies the file into the app's tmp directory; only the encrypted object may
+        // stay, so the plaintext copy goes as soon as the import is done.
+        defer { Self.removePickedCopy(at: url) }
 
         var isDirectory: ObjCBool = false
         guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory),
@@ -42,6 +45,15 @@ struct PDFFileSource: ImportSource {
             return type
         }
         return .pdf
+    }
+
+    /// Removes a picked copy, but never a file the user keeps: only paths inside the app's own
+    /// temporary directory are touched.
+    private static func removePickedCopy(at url: URL) {
+        var tmp = FileManager.default.temporaryDirectory.standardizedFileURL.path
+        if !tmp.hasSuffix("/") { tmp += "/" }
+        guard url.standardizedFileURL.path.hasPrefix(tmp) else { return }
+        try? FileManager.default.removeItem(at: url)
     }
 }
 

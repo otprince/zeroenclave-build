@@ -13,7 +13,10 @@ struct PDFDocumentPicker: UIViewControllerRepresentable {
     let onCancel: () -> Void
 
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf], asCopy: false)
+        // Copy mode: the system copies the pick into the app's own container and hands back a
+        // plain URL. Open-in-place (`asCopy: false`) needs the app to be allowed to open documents
+        // in place; without that the picker accepts the tap on "Open" and never returns anything.
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.pdf], asCopy: true)
         picker.allowsMultipleSelection = true
         picker.shouldShowFileExtensions = true
         picker.delegate = context.coordinator

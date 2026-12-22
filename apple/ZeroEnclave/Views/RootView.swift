@@ -31,6 +31,8 @@ struct RootView: View {
             // Browsing Files counts as activity: the user is working in the app, not away from it.
             if presenting { vault.noteActivity() }
         }
+        // Files → share → Private Vault: a second way in that does not touch the picker at all.
+        .onOpenURL { url in fileImports.receive([url]) }
         .privacyCover(isEnabled: vault.state.needsPrivacyCover)
         .tint(Theme.mint)
         .onChange(of: scenePhase) { _, phase in

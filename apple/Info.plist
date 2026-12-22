@@ -6,6 +6,22 @@
 	     Files picker hands nothing back. -->
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<true/>
+	<!-- Second way in: Files → share → Private Vault, for when the picker misbehaves. -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>PDF Document</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.adobe.pdf</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera takes photos and videos directly into your encrypted vault. Nothing is saved to your photo library.</string>
 	<key>NSFaceIDUsageDescription</key>
