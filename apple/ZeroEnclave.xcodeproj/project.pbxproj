@@ -166,6 +166,7 @@
 				de,
 				es,
 				fr,
+				"zh-Hans",
 				Base,
 			);
 			mainGroup = A10000000000000000000060;

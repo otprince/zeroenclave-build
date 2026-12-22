@@ -19,7 +19,7 @@ struct PDFDocumentPicker: UIViewControllerRepresentable {
         // plain URL. Open-in-place (`asCopy: false`) needs the app to be allowed to open documents
         // in place; without that the picker accepts the tap on "Open" and never returns anything.
         let picker = UIDocumentPickerViewController(
-            forOpeningContentTypes: contentTypes.isEmpty ? [.pdf] : contentTypes, asCopy: true)
+            forOpeningContentTypes: contentTypes.isEmpty ? [.data] : contentTypes, asCopy: true)
         picker.allowsMultipleSelection = true
         picker.shouldShowFileExtensions = true
         picker.delegate = context.coordinator

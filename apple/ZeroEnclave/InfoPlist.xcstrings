@@ -1,146 +1,187 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "NSCameraUsageDescription" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Kamera nimmt Fotos, Videos und Scans direkt in den verschlüsselten Tresor auf. Ist das Einbruchsfoto aktiviert, fotografiert sie außerdem nach einem fehlgeschlagenen Entsperrversuch. In der Fotomediathek wird nichts gespeichert."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The camera takes photos, videos and document scans directly into your encrypted vault, and, if you turn it on, an intruder photo after a failed unlock. Nothing is saved to your photo library."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La cámara guarda fotos, vídeos y documentos escaneados directamente en tu bóveda cifrada. Si lo activas, también hace una foto tras un intento de desbloqueo fallido. No se guarda nada en tu fototeca."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "L’appareil photo enregistre photos, vidéos et documents numérisés directement dans ton coffre-fort chiffré. Si tu l’actives, il prend aussi une photo après une tentative de déverrouillage échouée. Rien n’est enregistré dans ta photothèque."
+  "sourceLanguage": "en",
+  "strings": {
+    "CFBundleDisplayName": {
+      "extractionState": "manual",
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "私密保险库"
           }
         }
       }
     },
-    "NSFaceIDUsageDescription" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face ID entsperrt den Tresor ohne Eingabe des Master-Passworts."
+    "NSCameraUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Kamera nimmt Fotos, Videos und Scans direkt in den verschlüsselten Tresor auf. Ist das Einbruchsfoto aktiviert, fotografiert sie außerdem nach einem fehlgeschlagenen Entsperrversuch. In der Fotomediathek wird nichts gespeichert."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face ID unlocks your vault without typing the master password."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The camera takes photos, videos and document scans directly into your encrypted vault, and, if you turn it on, an intruder photo after a failed unlock. Nothing is saved to your photo library."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face ID desbloquea tu bóveda sin que tengas que escribir la contraseña maestra."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La cámara guarda fotos, vídeos y documentos escaneados directamente en tu bóveda cifrada. Si lo activas, también hace una foto tras un intento de desbloqueo fallido. No se guarda nada en tu fototeca."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Face ID déverrouille ton coffre-fort sans que tu aies à saisir le mot de passe principal."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’appareil photo enregistre photos, vidéos et documents numérisés directement dans ton coffre-fort chiffré. Si tu l’actives, il prend aussi une photo après une tentative de déverrouillage échouée. Rien n’est enregistré dans ta photothèque."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "相机用于把照片、视频和文档扫描件直接拍进加密保险库；如果你开启了该功能，解锁失败后也会拍下一张入侵照片。不会向照片图库写入任何内容。"
           }
         }
       }
     },
-    "NSMicrophoneUsageDescription" : {
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Mikrofon zeichnet den Ton für Videos in Private Vault auf."
+    "NSFaceIDUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID entsperrt den Tresor ohne Eingabe des Master-Passworts."
           }
         },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The microphone records sound for videos you take in Private Vault."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID unlocks your vault without typing the master password."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El micrófono graba el sonido de los vídeos que haces en Private Vault."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID desbloquea tu bóveda sin que tengas que escribir la contraseña maestra."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le micro enregistre le son des vidéos que tu prends dans Private Vault."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face ID déverrouille ton coffre-fort sans que tu aies à saisir le mot de passe principal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Face ID 解锁保险库，无需输入主密码。"
           }
         }
       }
     },
-    "NSPhotoLibraryAddUsageDescription" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Vault saves a photo or video to your photo library only when you choose to export it from the vault."
+    "NSMicrophoneUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Mikrofon zeichnet den Ton für Videos in Private Vault auf."
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fotos und Videos werden nur beim Export aus dem Tresor in der Fotomediathek gesichert."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The microphone records sound for videos you take in Private Vault."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Vault solo guarda una foto o un vídeo en tu fototeca cuando decides exportarlo desde la bóveda."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El micrófono graba el sonido de los vídeos que haces en Private Vault."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Vault enregistre une photo ou une vidéo dans ta photothèque uniquement lorsque tu choisis de l’exporter depuis le coffre-fort."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le micro enregistre le son des vidéos que tu prends dans Private Vault."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦克风用于为你在 Private Vault 中拍摄的视频录制声音。"
           }
         }
       }
     },
-    "NSPhotoLibraryUsageDescription" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Vault only uses your photo library to delete the originals you chose to remove after importing them into the vault."
+    "NSPhotoLibraryAddUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos und Videos werden nur beim Export aus dem Tresor in der Fotomediathek gesichert."
           }
         },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Vault greift nur auf die Fotomediathek zu, um Originale nach dem Import auf Wunsch zu löschen."
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault saves a photo or video to your photo library only when you choose to export it from the vault."
           }
         },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Vault solo usa tu fototeca para eliminar los originales que has decidido quitar tras importarlos a la bóveda."
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault solo guarda una foto o un vídeo en tu fototeca cuando decides exportarlo desde la bóveda."
           }
         },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Private Vault utilise ta photothèque uniquement pour supprimer les originaux que tu as choisi de retirer après leur importation dans le coffre-fort."
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault enregistre une photo ou une vidéo dans ta photothèque uniquement lorsque tu choisis de l’exporter depuis le coffre-fort."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有当你选择从保险库导出照片或视频时，Private Vault 才会将其保存到照片图库。"
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault greift nur auf die Fotomediathek zu, um Originale nach dem Import auf Wunsch zu löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault only uses your photo library to delete the originals you chose to remove after importing them into the vault."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault solo usa tu fototeca para eliminar los originales que has decidido quitar tras importarlos a la bóveda."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault utilise ta photothèque uniquement pour supprimer les originaux que tu as choisi de retirer après leur importation dans le coffre-fort."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private Vault 仅在导入后按你的选择删除原照片时访问照片图库。"
           }
         }
       }
     }
   },
-  "version" : "1.0"
+  "version": "1.0"
 }

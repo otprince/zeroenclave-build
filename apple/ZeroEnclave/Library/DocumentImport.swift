@@ -1,11 +1,15 @@
 import CoreGraphics
 import Foundation
+import ImageIO
 import PDFKit
 import UIKit
 import UniformTypeIdentifiers
 
-/// A file picked in the Files app: a PDF, a photo or a video. The picker works in copy mode, so the
-/// file is read from the app's own temporary copy, which is deleted once the import is done.
+/// A file picked in the Files app, of any type. The picker works in copy mode, so the file is read
+/// from the app's own temporary copy, which is deleted once the import is done.
+///
+/// Nothing is refused: a file the app cannot show is still stored with its own bytes, so a pick is
+/// never dropped just because no viewer understands it.
 struct PickedFileSource: ImportSource {
     let url: URL
 
@@ -28,28 +32,36 @@ struct PickedFileSource: ImportSource {
             !isDirectory.boolValue
         else { throw ImportError.unsupported }
 
-        let type = Self.familyType(of: url)
-        guard type.conforms(to: .pdf) || type.conforms(to: .image) || type.conforms(to: .movie)
-        else { throw ImportError.unsupported }
-        return try await body(url, type)
+        return try await body(url, Self.type(of: url))
     }
 
-    /// Type of a picked file. Files saved by WeChat or Safari often carry no suffix, so the
-    /// declared type is checked first, then the extension, and a suffix-less file is given to the
-    /// PDF parser, which has the last word on whether it is one.
-    private static func familyType(of url: URL) -> UTType {
-        let families: [UTType] = [.pdf, .image, .movie]
-        if let type = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType,
-            families.contains(where: { type.conforms(to: $0) })
+    /// Type of a picked file: the declared type, then the extension, then the bytes themselves.
+    /// Files saved by WeChat or Safari often carry no suffix at all, so sniffing is the last word.
+    private static func type(of url: URL) -> UTType {
+        if let declared = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType,
+            !isGeneric(declared)
         {
-            return type
+            return declared
         }
-        if let type = UTType(filenameExtension: url.pathExtension),
-            families.contains(where: { type.conforms(to: $0) })
+        if let byExtension = UTType(filenameExtension: url.pathExtension),
+            !isGeneric(byExtension)
         {
-            return type
+            return byExtension
         }
-        return .pdf
+        if CGPDFDocument(url as CFURL) != nil { return .pdf }
+        if let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+            let identifier = CGImageSourceGetType(source) as String?,
+            let sniffed = UTType(identifier)
+        {
+            return sniffed
+        }
+        return .data
+    }
+
+    /// Types that say nothing about the file: every type conforms to `.item`, so only an exact
+    /// match means "no idea what this is".
+    private static func isGeneric(_ type: UTType) -> Bool {
+        type == .data || type == .item || type == .content || type == .file
     }
 
     /// Removes a picked copy, but never a file the user keeps: only paths inside the app's own
@@ -134,9 +146,17 @@ enum DocumentPDF {
         return page.thumbnail(of: size, for: .cropBox).jpegData(compressionQuality: 0.8)
     }
 
+    /// Neutral thumbnails for a file no renderer understands. The bytes are kept all the same.
+    static func fileThumbnails() -> (small: Data, large: Data) {
+        (
+            placeholderData(ThumbnailGenerator.smallSide, symbol: "doc"),
+            placeholderData(ThumbnailGenerator.largeSide, symbol: "doc")
+        )
+    }
+
     /// Placeholder that can never fail; the plain grey one is only a last resort.
-    private static func placeholderData(_ maxPixel: Int) -> Data {
-        if let data = try? placeholder(maxPixel) { return data }
+    private static func placeholderData(_ maxPixel: Int, symbol: String = "lock.doc") -> Data {
+        if let data = try? placeholder(maxPixel, symbol: symbol) { return data }
         let size = CGSize(width: (CGFloat(maxPixel) / 1.414).rounded(), height: CGFloat(maxPixel))
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
@@ -174,7 +194,7 @@ enum DocumentPDF {
         return try ThumbnailGenerator.encode(cgImage)
     }
 
-    private static func placeholder(_ maxPixel: Int) throws -> Data {
+    private static func placeholder(_ maxPixel: Int, symbol: String = "lock.doc") throws -> Data {
         let pixels = CGSize(width: (CGFloat(maxPixel) / 1.414).rounded(), height: CGFloat(maxPixel))
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
@@ -183,7 +203,7 @@ enum DocumentPDF {
             UIColor(white: 0.94, alpha: 1).setFill()
             context.fill(CGRect(origin: .zero, size: pixels))
             let config = UIImage.SymbolConfiguration(pointSize: pixels.width * 0.3, weight: .regular)
-            if let symbol = UIImage(systemName: "lock.doc", withConfiguration: config)?
+            if let symbol = UIImage(systemName: symbol, withConfiguration: config)?
                 .withTintColor(.gray, renderingMode: .alwaysOriginal)
             {
                 let origin = CGPoint(

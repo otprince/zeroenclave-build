@@ -24,15 +24,9 @@ final class FileImportQueue {
     private(set) var pendingURLs: [URL] = []
     private(set) var pendingTarget: Target?
 
-    /// Types the picker offers. Documents takes PDFs only; the library takes photos and videos,
-    /// because "Import from Files" there is the way to bring in a picture stored anywhere.
-    /// PDFs are not offered in the library: a document belongs in Documents, where it can be read.
-    var pickerTypes: [UTType] {
-        switch target {
-        case .documents: return [.pdf]
-        case .media, .none: return [.image, .movie]
-        }
-    }
+    /// Types the picker offers: every file, in both places. A pick is stored even when nothing in
+    /// the app can open it, so filtering the picker would only hide the user's own files.
+    var pickerTypes: [UTType] { [.data] }
 
     func request(_ target: Target) {
         guard !isPresenting else { return }

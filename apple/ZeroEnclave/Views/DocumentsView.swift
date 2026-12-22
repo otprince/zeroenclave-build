@@ -134,7 +134,7 @@ struct DocumentsView: View {
             ContentUnavailableView {
                 Label("No documents yet", systemImage: "doc.text")
             } description: {
-                Text("Scans and PDFs appear here.")
+                Text("Scans, documents and any other file appear here.")
             } actions: {
                 emptyActions
             }

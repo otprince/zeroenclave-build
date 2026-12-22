@@ -83,7 +83,14 @@ struct ImportPipeline: Sendable {
                 large = rendered.large
             }
         } else {
-            throw ImportError.unsupported
+            // Any other file is stored as it is: the vault is a place for the file, not only for
+            // the formats it can draw. It gets a neutral thumbnail and can still be exported.
+            kind = .document
+            meta.mime = type.preferredMIMEType ?? "application/octet-stream"
+            meta.pages = nil
+            let rendered = DocumentPDF.fileThumbnails()
+            small = rendered.small
+            large = rendered.large
         }
         let attributes = try FileManager.default.attributesOfItem(atPath: url.path)
         meta.size = (attributes[.size] as? NSNumber)?.uint64Value
