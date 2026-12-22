@@ -1,5 +1,6 @@
 import PDFKit
 import SwiftUI
+import UIKit
 
 /// Full-screen PDF viewer. The PDF is opened from decrypted data in memory and drawn inside
 /// a secure canvas, so it is blank in screenshots, screen recordings and mirroring.
@@ -11,6 +12,9 @@ struct DocumentViewer: View {
     @Environment(Entitlements.self) private var entitlements
     @State private var gate = PremiumGate()
     @State private var document: PDFDocument?
+    /// Some files picked as documents are really photos (no suffix, or a PDF wrapper that does
+    /// not parse); those open as pictures instead of showing an error.
+    @State private var image: UIImage?
     @State private var failed = false
     @State private var needsPassword = false
     @State private var password = ""
@@ -82,9 +86,13 @@ struct DocumentViewer: View {
             SecurePDFView(document: document) {
                 withAnimation(.easeInOut(duration: 0.2)) { chromeHidden.toggle() }
             }
+        } else if let image {
+            ZoomableImage(image: image, isEnabled: true) {
+                withAnimation(.easeInOut(duration: 0.2)) { chromeHidden.toggle() }
+            }
+            .accessibilityLabel(Text("Photo"))
         } else if failed {
-            ContentUnavailableView(
-                "The document could not be opened.", systemImage: "exclamationmark.triangle")
+            noPreview
         } else {
             ProgressView()
         }
@@ -123,14 +131,35 @@ struct DocumentViewer: View {
         }
     }
 
+    /// Nothing in the app can read this file, but the original is stored and can be taken out.
+    private var noPreview: some View {
+        ContentUnavailableView {
+            Label("No preview", systemImage: "doc")
+        } description: {
+            Text(
+                "\(item?.documentTitle ?? "") is stored with its original bytes, but this file type cannot be shown in the app."
+            )
+        } actions: {
+            Button("Export original", systemImage: "square.and.arrow.up", action: share)
+                .buttonStyle(.borderedProminent)
+        }
+    }
+
     private func load() async {
-        guard let item, let data = await store.originalData(for: item), let pdf = PDFDocument(data: data)
-        else {
+        guard let item, let data = await store.originalData(for: item) else {
             failed = true
             return
         }
-        document = pdf
-        needsPassword = pdf.isLocked
+        if let pdf = PDFDocument(data: data), pdf.pageCount > 0 {
+            document = pdf
+            needsPassword = pdf.isLocked
+            return
+        }
+        if let photo = UIImage(data: data) {
+            image = photo
+            return
+        }
+        failed = true
     }
 
     private func unlock() {

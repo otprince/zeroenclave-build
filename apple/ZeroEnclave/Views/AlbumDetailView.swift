@@ -6,6 +6,7 @@ struct AlbumDetailView: View {
     let albumID: String
     let isImporting: Bool
     let onImport: () -> Void
+    let onImportFiles: () -> Void
     let onCapture: () -> Void
     let onOpen: (LibraryItem) -> Void
 
@@ -96,6 +97,7 @@ struct AlbumDetailView: View {
     @ViewBuilder
     private var importActions: some View {
         Button("Import from Photos", systemImage: "photo.on.rectangle", action: onImport)
+        Button("Import from Files", systemImage: "folder", action: onImportFiles)
         if CameraPicker.isAvailable {
             Button("Take Photo or Video", systemImage: "camera", action: onCapture)
         }

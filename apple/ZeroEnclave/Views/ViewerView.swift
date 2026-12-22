@@ -382,7 +382,8 @@ final class NativeVideoPlayer: AVPlayerViewController {
 
 /// Pinch and double-tap zoom backed by a scroll view, so it cooperates with the pager:
 /// at fit size horizontal swipes page, zoomed in they pan until the image edge.
-private struct ZoomableImage: UIViewRepresentable {
+/// Shared with the document viewer: a stored file that turns out to be a photo opens here too.
+struct ZoomableImage: UIViewRepresentable {
     let image: UIImage
     let isEnabled: Bool
     let onSingleTap: () -> Void

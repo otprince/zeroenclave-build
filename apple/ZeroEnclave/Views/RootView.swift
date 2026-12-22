@@ -22,6 +22,7 @@ struct RootView: View {
                 set: { if !$0 { fileImports.cancel() } })
         ) {
             PDFDocumentPicker(
+                contentTypes: fileImports.pickerTypes,
                 onPicked: { fileImports.receive($0) },
                 onCancel: { fileImports.cancel() })
                 .ignoresSafeArea()
@@ -32,7 +33,7 @@ struct RootView: View {
             if presenting { vault.noteActivity() }
         }
         // Files → share → Private Vault: a second way in that does not touch the picker at all.
-        .onOpenURL { url in fileImports.receive([url]) }
+        .onOpenURL { url in fileImports.receiveExternal([url]) }
         .privacyCover(isEnabled: vault.state.needsPrivacyCover)
         .tint(Theme.mint)
         .onChange(of: scenePhase) { _, phase in

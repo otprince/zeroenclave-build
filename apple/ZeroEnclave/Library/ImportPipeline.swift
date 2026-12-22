@@ -60,12 +60,28 @@ struct ImportPipeline: Sendable {
             small = try ThumbnailGenerator.jpeg(from: source, maxPixel: ThumbnailGenerator.smallSide)
             large = try ThumbnailGenerator.jpeg(from: source, maxPixel: ThumbnailGenerator.largeSide)
         } else if type.conforms(to: .pdf) {
-            kind = .document
-            meta.mime = "application/pdf"
-            let rendered = DocumentPDF.thumbnails(CGPDFDocument(url as CFURL), file: url)
-            meta.pages = rendered.pages
-            small = rendered.small
-            large = rendered.large
+            // A file that declares itself a PDF but does not parse is often a picture saved without
+            // a suffix (WeChat, mail and sharing extensions do this). If the bytes decode as an
+            // image, it is stored as a photo: that is what the user actually picked.
+            if CGPDFDocument(url as CFURL) == nil, let source = CGImageSourceCreateWithURL(url as CFURL, nil)
+            {
+                kind = .photo
+                Self.fillImageMeta(&meta, source: source)
+                if let declared = CGImageSourceGetType(source) as String?,
+                    let mime = UTType(declared)?.preferredMIMEType
+                {
+                    meta.mime = mime
+                }
+                small = try ThumbnailGenerator.jpeg(from: source, maxPixel: ThumbnailGenerator.smallSide)
+                large = try ThumbnailGenerator.jpeg(from: source, maxPixel: ThumbnailGenerator.largeSide)
+            } else {
+                kind = .document
+                meta.mime = "application/pdf"
+                let rendered = DocumentPDF.thumbnails(CGPDFDocument(url as CFURL), file: url)
+                meta.pages = rendered.pages
+                small = rendered.small
+                large = rendered.large
+            }
         } else {
             throw ImportError.unsupported
         }

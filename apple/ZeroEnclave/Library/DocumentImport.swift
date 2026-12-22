@@ -4,9 +4,9 @@ import PDFKit
 import UIKit
 import UniformTypeIdentifiers
 
-/// A PDF picked in the Files app. It is read in place through its security-scoped URL;
-/// the app makes no copy and leaves the original where it is.
-struct PDFFileSource: ImportSource {
+/// A file picked in the Files app: a PDF, a photo or a video. The picker works in copy mode, so the
+/// file is read from the app's own temporary copy, which is deleted once the import is done.
+struct PickedFileSource: ImportSource {
     let url: URL
 
     var suggestedName: String? { url.lastPathComponent }
@@ -28,20 +28,25 @@ struct PDFFileSource: ImportSource {
             !isDirectory.boolValue
         else { throw ImportError.unsupported }
 
-        let type = Self.pdfType(of: url)
-        guard type.conforms(to: .pdf) else { throw ImportError.unsupported }
+        let type = Self.familyType(of: url)
+        guard type.conforms(to: .pdf) || type.conforms(to: .image) || type.conforms(to: .movie)
+        else { throw ImportError.unsupported }
         return try await body(url, type)
     }
 
-    /// PDFs saved by WeChat or Safari often carry no ".pdf" suffix. The picker already filtered
-    /// for PDFs, so such a file is treated as one and the parser has the last word.
-    private static func pdfType(of url: URL) -> UTType {
+    /// Type of a picked file. Files saved by WeChat or Safari often carry no suffix, so the
+    /// declared type is checked first, then the extension, and a suffix-less file is given to the
+    /// PDF parser, which has the last word on whether it is one.
+    private static func familyType(of url: URL) -> UTType {
+        let families: [UTType] = [.pdf, .image, .movie]
         if let type = try? url.resourceValues(forKeys: [.contentTypeKey]).contentType,
-            type.conforms(to: .pdf)
+            families.contains(where: { type.conforms(to: $0) })
         {
             return type
         }
-        if let type = UTType(filenameExtension: url.pathExtension), type.conforms(to: .pdf) {
+        if let type = UTType(filenameExtension: url.pathExtension),
+            families.contains(where: { type.conforms(to: $0) })
+        {
             return type
         }
         return .pdf

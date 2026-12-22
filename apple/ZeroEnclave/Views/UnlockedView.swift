@@ -143,6 +143,7 @@ struct UnlockedView: View {
                         AlbumDetailView(
                             store: store, albumID: route.id, isImporting: importer.isRunning,
                             onImport: { startImport(into: route.id) },
+                            onImportFiles: { fileImports.request(.media(albumID: route.id)) },
                             onCapture: { startCapture(into: route.id) },
                             onOpen: { viewing = ViewerTarget(startID: $0.id, albumID: route.id) })
                     }
@@ -371,7 +372,7 @@ struct UnlockedView: View {
                 showScanner = true
             },
             onImportFiles: { folder in
-                fileImports.request(folderID: folder)
+                fileImports.request(.documents(folderID: folder))
             },
             onOpen: { viewingDocument = DocumentTarget(id: $0.id) }, actions: documentActions,
             onNavigate: { target in
@@ -479,12 +480,21 @@ struct UnlockedView: View {
     private func startPendingFileImport() {
         guard !importer.isRunning, !fileImports.pendingURLs.isEmpty else { return }
         let pick = fileImports.takePending()
-        importer.start(pick.urls.map(PDFFileSource.init), albumID: pick.folderID)
+        let sources = pick.urls.map(PickedFileSource.init)
+        switch pick.target {
+        case .documents(let folder)?: importer.start(sources, albumID: folder)
+        case .media(let album)?: importer.start(sources, albumID: album)
+        // Files → share → Private Vault does not name a place; the type decides where it lands.
+        case nil: importer.start(sources)
+        }
     }
 
     @ViewBuilder
     private func importActions(into albumID: String?) -> some View {
         Button("Import from Photos", systemImage: "photo.on.rectangle") { startImport(into: albumID) }
+        Button("Import from Files", systemImage: "folder") {
+            fileImports.request(.media(albumID: albumID))
+        }
         if CameraPicker.isAvailable {
             Button("Take Photo or Video", systemImage: "camera") { startCapture(into: albumID) }
         }

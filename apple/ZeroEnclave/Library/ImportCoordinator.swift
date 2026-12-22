@@ -54,7 +54,7 @@ final class ImportCoordinator {
         total = sources.count
         summary = nil
         let pipeline = ImportPipeline(handle: handle)
-        let fromFiles = sources.contains { $0 is PDFFileSource }
+        let fromFiles = sources.contains { $0 is PickedFileSource }
         task = Task { [weak self] in
             await self?.run(
                 sources, pipeline: pipeline, albumID: albumID, reportSuccess: reportSuccess, fromFiles: fromFiles)
