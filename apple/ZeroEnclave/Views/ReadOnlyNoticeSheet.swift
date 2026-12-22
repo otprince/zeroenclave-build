@@ -17,7 +17,7 @@ struct ReadOnlyNoticeSheet: View {
                     FlowHeader(
                         icon: "exclamationmark.shield.fill", title: Text("Vault files changed"),
                         subtitle: String(
-                            localized: "Zero Enclave found vault files on this device that differ from what it recorded. Older files may have been put back, for example from a copy."
+                            localized: "Private Vault found vault files on this device that differ from what it recorded. Older files may have been put back, for example from a copy."
                         ))
                         .frame(maxWidth: .infinity)
                 }

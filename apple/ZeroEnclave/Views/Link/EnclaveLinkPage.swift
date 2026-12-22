@@ -127,7 +127,7 @@ struct EnclaveLinkPage: View {
     private static let features: [Feature] = [
         Feature(
             icon: "lock.icloud.fill", title: "Only encrypted in iCloud",
-            detail: "Zero Enclave encrypts everything on this device before it goes to iCloud."),
+            detail: "Private Vault encrypts everything on this device before it goes to iCloud."),
         Feature(
             icon: "person.crop.circle.badge.checkmark", title: "No extra account",
             detail: "Runs on your iCloud. Nothing to sign up for."),

@@ -43,7 +43,7 @@ struct WelcomeView: View {
             Spacer()
             AppMark()
             VStack(spacing: 8) {
-                Text("Zero Enclave")
+                Text("Private Vault")
                     .font(.largeTitle.weight(.bold))
                 Text("A private vault for your photos, videos and documents.")
                     .font(.title3)

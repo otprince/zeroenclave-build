@@ -1,23 +1,25 @@
-<p align="center"><img src="assets/logo/zero-enclave-icon-512.png" width="128" alt="Zero Enclave icon"></p>
+# Private Vault Community Build
 
-<h1 align="center">Zero Enclave</h1>
+An independent community build derived from the upstream iOS encrypted-vault project.
 
-<p align="center"><strong>Private by design.</strong><br>
-Encrypted photo and video vault for iPhone. Local only: no account, no server, no tracking.</p>
+This fork is not an official release and is not affiliated with the upstream publisher.
 
-<p align="center"><a href="https://zeroenclave.com">zeroenclave.com</a> · <a href="https://apps.apple.com/app/id6832976447">App Store</a></p>
+## Features in this build
 
----
+- Local encrypted photo, video and document vault.
+- PIN and Face ID unlock using the upstream implementation.
+- Local albums, folders, recovery and encrypted backup/export features included by the community build.
+- No App Store purchase flow for the local features.
+- Enclave Link is disabled because it is a separate service requiring its own service configuration and iCloud entitlements.
 
-Argon2id, HKDF-SHA256 and AES-256-GCM in a Rust core. This repository receives one commit per App Store release, matching the code of that build.
+The encryption core and vault implementation are retained from the upstream source. The community build changes entitlement gating and app identity only; it does not replace the cryptographic implementation.
 
-| Path | Content |
-|---|---|
-| `core/` | Rust crate `zeroenclave-core` |
-| `bindings/` | UniFFI bindings, XCFramework for Swift |
-| `apple/` | SwiftUI app for iPhone |
-| `test-vectors/` | cross-platform test vectors |
+## Build
 
-- **Security:** report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
-- **Contributing:** issues are welcome, pull requests are not accepted for now, see [CONTRIBUTING.md](CONTRIBUTING.md).
-- **License:** [GNU GPL v3.0](LICENSE). The name "Zero Enclave", the app icon and the files in `assets/logo/` are not covered by this license and may not be used for derived works.
+See [COMMUNITY_BUILD.md](COMMUNITY_BUILD.md) for iPhone-only GitHub Actions instructions. The workflow creates an unsigned IPA; it must be signed before iOS can install it.
+
+## License and attribution
+
+The upstream source is distributed under GNU GPL version 3. See [LICENSE](LICENSE). Keep the GPL license and required notices when modifying or redistributing this code.
+
+The upstream project name, app icon and branding assets are not covered by the GPL grant. This fork replaces the app display name and icon and must not be presented as an official upstream build.

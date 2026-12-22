@@ -46,7 +46,7 @@ struct SecuritySettingsView: View {
                     SettingsLabel(title: "Lock after", systemName: "lock.fill")
                 }
             } footer: {
-                Text("Zero Enclave locks the vault immediately when you leave the app.")
+                Text("Private Vault locks the vault immediately when you leave the app.")
             }
 
             innerEnclaveSection

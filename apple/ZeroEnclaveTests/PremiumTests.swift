@@ -160,6 +160,7 @@ struct PremiumTests {
         return service
     }
 
+    #if !ZE_COMMUNITY_BUILD
     // MARK: Entitlements
 
     @Test func earlyBirdTrialLastsSixMonthsOnce() {
@@ -297,6 +298,8 @@ struct PremiumTests {
         #expect(gate.perform(.trashRestore, entitlements: entitlements) { restored = true })
         #expect(restored && !gate.isPresentingRequired)
     }
+
+    #endif
 
     // MARK: Duress state
 

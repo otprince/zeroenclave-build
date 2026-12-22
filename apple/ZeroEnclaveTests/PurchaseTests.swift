@@ -8,6 +8,7 @@ import Testing
 /// StoreKit test sessions are shared by the process: suites that use one run one after another.
 @Suite(.serialized) enum StoreKitTests {}
 
+#if !ZE_COMMUNITY_BUILD
 extension StoreKitTests {
     /// One-time premium purchase against the local StoreKit configuration (`Premium.storekit`).
     @Suite(.serialized) struct PurchaseTests {
@@ -110,3 +111,4 @@ extension StoreKitTests {
         }
     }
 }
+#endif

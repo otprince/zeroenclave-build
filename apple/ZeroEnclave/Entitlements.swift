@@ -305,7 +305,14 @@ final class Entitlements {
 
     func isUnlocked(_ feature: Feature) -> Bool {
         _ = revision
-        return sources.contains { $0.grants(feature) }
+        #if ZE_COMMUNITY_BUILD
+            // Independent GPL community build: all local vault features are included.
+            // Enclave Link remains disabled because it is a separate service and is not part
+            // of this community build.
+            return true
+        #else
+            return sources.contains { $0.grants(feature) }
+        #endif
     }
 
     /// Premium is one purchase: albums stand for every premium feature (Enclave Link is separate).

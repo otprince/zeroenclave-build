@@ -60,7 +60,7 @@ struct PremiumView: View {
     private var hero: some View {
         ShowcaseHero(
             gradient: Theme.premiumGradient,
-            title: Text(verbatim: "Zero Enclave Premium"),
+            title: Text(verbatim: "Private Vault Premium"),
             subtitle: subtitle,
             badge: Label {
                 statusText
@@ -89,7 +89,7 @@ struct PremiumView: View {
 
     private var freeSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Always free")
+            Text(communityTitle)
                 .font(.title3.bold())
             VStack(alignment: .leading, spacing: 12) {
                 ForEach(Self.free.indices, id: \.self) { index in
@@ -107,8 +107,19 @@ struct PremiumView: View {
         }
     }
 
+    private var communityTitle: LocalizedStringKey {
+        #if ZE_COMMUNITY_BUILD
+            "Included in this community build"
+        #else
+            "Always free"
+        #endif
+    }
+
     /// Early Birds see until when Premium is free; everyone else the one-time purchase.
     private var subtitle: Text {
+        #if ZE_COMMUNITY_BUILD
+            return Text("Independent community build. Local vault features are included.")
+        #else
         if !entitlements.hasPurchase, entitlements.preReleaseActive, let end = entitlements.preReleaseExpiry {
             return Text(
                 "Early Bird: Premium is free until \(end.formatted(date: .long, time: .omitted)). After that a one-time purchase, no subscription."
@@ -117,16 +128,21 @@ struct PremiumView: View {
         return entitlements.canActivatePreRelease
             ? Text("Early Bird: Premium free for 6 months after download. No subscription.")
             : Text("One-time purchase, no subscription.")
+        #endif
     }
 
     /// "Purchased", "Active until …", "Trial ended", "One-time purchase" or "Early Bird".
     private var statusText: Text {
+        #if ZE_COMMUNITY_BUILD
+            return Text("Community build")
+        #else
         if entitlements.hasPurchase { return Text("Purchased") }
         if entitlements.preReleaseActive, let end = entitlements.preReleaseExpiry {
             return Text("Active until \(end.formatted(date: .long, time: .omitted))")
         }
         if entitlements.preReleaseExpired { return Text("Trial ended") }
         return entitlements.canActivatePreRelease ? Text("Early Bird") : Text("One-time purchase")
+        #endif
     }
 
     /// Before activation: the end of the free window if Apple's download date is known.
@@ -139,12 +155,22 @@ struct PremiumView: View {
 
     private var callToAction: some View {
         VStack(spacing: 8) {
+            #if ZE_COMMUNITY_BUILD
+                Label("Community build · Local features included", systemImage: "checkmark.seal.fill")
+                    .font(.headline)
+                    .foregroundStyle(Theme.mint)
+                    .padding(.vertical, 4)
+                Text("No App Store purchase or account is required for the included local vault features.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            #else
             if entitlements.hasPurchase {
                 Label("Premium is active", systemImage: "checkmark.seal.fill")
                     .font(.headline)
                     .foregroundStyle(Theme.mint)
                     .padding(.vertical, 4)
-                Text("Purchased. Thank you for supporting Zero Enclave.")
+                Text("Purchased. Thank you for supporting Private Vault.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -192,6 +218,7 @@ struct PremiumView: View {
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
             }
+            #endif
         }
         .padding(16)
         .frame(maxWidth: 520)

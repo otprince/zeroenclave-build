@@ -103,7 +103,7 @@ struct SettingsView: View {
                         .frame(width: Self.bannerIconWidth)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Zero Enclave Premium").font(.headline)
+                        Text("Private Vault Premium").font(.headline)
                         Text(
                             entitlements.hasPremium
                                 ? LocalizedStringKey("Active")
@@ -285,7 +285,7 @@ struct SettingsView: View {
                 SettingsLabel(title: "Encryption", systemName: "key.horizontal.fill", tint: .gray)
             }
             NavigationLink(value: Route.about) {
-                SettingsLabel(title: "About Zero Enclave", systemName: "info", tint: .gray)
+                SettingsLabel(title: "About Private Vault", systemName: "info", tint: .gray)
             }
         }
     }

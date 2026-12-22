@@ -1,7 +1,7 @@
-name: Build unsigned IPA
+name: Build Private Vault community IPA
 
 # 放在你 fork 仓库的 .github/workflows/build-ipa.yml
-# 手动触发：Actions -> Build unsigned IPA -> Run workflow
+# 手动触发：Actions -> Build Private Vault community IPA -> Run workflow
 on:
   workflow_dispatch:
     inputs:
@@ -66,6 +66,7 @@ jobs:
             -configuration "${CONFIG:-Release}" \
             -destination 'generic/platform=iOS' \
             -archivePath "$GITHUB_WORKSPACE/build/ZeroEnclave.xcarchive" \
+            ZE_APP_FLAVOR=community \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -86,12 +87,12 @@ jobs:
           rm -rf "$GITHUB_WORKSPACE/build/Payload/ZeroEnclave.app/_CodeSignature" \
                  "$GITHUB_WORKSPACE/build/Payload/ZeroEnclave.app/embedded.mobileprovision"
           cd "$GITHUB_WORKSPACE/build"
-          ditto -c -k --sequesterRsrc --keepParent Payload ZeroEnclave-unsigned.ipa
-          ls -lh ZeroEnclave-unsigned.ipa
+          ditto -c -k --sequesterRsrc --keepParent Payload PrivateVault-community-unsigned.ipa
+          ls -lh PrivateVault-community-unsigned.ipa
 
       - name: 上传产物
         uses: actions/upload-artifact@v4
         with:
-          name: ZeroEnclave-unsigned-ipa
-          path: build/ZeroEnclave-unsigned.ipa
+          name: PrivateVault-community-unsigned-ipa
+          path: build/PrivateVault-community-unsigned.ipa
           if-no-files-found: error

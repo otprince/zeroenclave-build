@@ -70,7 +70,7 @@ struct EnablePinView: View {
         case .create: String(localized: "Six digits to unlock the vault quickly.")
         case .confirm: String(localized: "Enter the same six digits again.")
         case .password: String(localized: "Your master password confirms the change.")
-        case .done: String(localized: "After a wrong PIN, Zero Enclave asks for the master password once.")
+        case .done: String(localized: "After a wrong PIN, Private Vault asks for the master password once.")
         }
     }
 

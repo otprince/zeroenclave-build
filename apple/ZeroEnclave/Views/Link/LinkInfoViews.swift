@@ -73,7 +73,7 @@ struct LinkImportantView: View {
     var body: some View {
         Form {
             Section {
-                line("arrow.triangle.2.circlepath", "Zero Enclave syncs while the app is open. iCloud finishes uploads in the background.")
+                line("arrow.triangle.2.circlepath", "Private Vault syncs while the app is open. iCloud finishes uploads in the background.")
                 line("key.fill", "A new master password applies on every device.")
                 line("faceid", "Face ID, PIN and intruder photo settings stay on each device.")
                 line("exclamationmark.shield.fill", "The panic password erases the vault on this device.")

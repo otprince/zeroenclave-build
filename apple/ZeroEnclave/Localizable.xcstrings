@@ -2187,24 +2187,24 @@
         }
       }
     },
-    "About Zero Enclave" : {
+    "About Private Vault" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Über Zero Enclave"
+            "value" : "Über Private Vault"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acerca de Zero Enclave"
+            "value" : "Acerca de Private Vault"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À propos de Zero Enclave"
+            "value" : "À propos de Private Vault"
           }
         }
       }
@@ -2521,7 +2521,7 @@
         }
       }
     },
-    "After a wrong PIN, Zero Enclave asks for the master password once." : {
+    "After a wrong PIN, Private Vault asks for the master password once." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2538,7 +2538,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Après un code PIN erroné, Zero Enclave demande une fois le mot de passe principal."
+            "value" : "Après un code PIN erroné, Private Vault demande une fois le mot de passe principal."
           }
         }
       }
@@ -5158,7 +5158,7 @@
         }
       }
     },
-    "Deleted photos stay in \"Recently Deleted\" in the Photos app for 30 days. Zero Enclave asks for photo library access only to do this." : {
+    "Deleted photos stay in \"Recently Deleted\" in the Photos app for 30 days. Private Vault asks for photo library access only to do this." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5169,13 +5169,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las fotos eliminadas siguen 30 días en «Eliminado» de la app Fotos. Zero Enclave solo pide acceso a la fototeca para eso."
+            "value" : "Las fotos eliminadas siguen 30 días en «Eliminado» de la app Fotos. Private Vault solo pide acceso a la fototeca para eso."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les photos supprimées restent 30 jours dans « Supprimés récemment » de l’app Photos. Zero Enclave demande l’accès à la photothèque uniquement pour cela."
+            "value" : "Les photos supprimées restent 30 jours dans « Supprimés récemment » de l’app Photos. Private Vault demande l’accès à la photothèque uniquement pour cela."
           }
         }
       }
@@ -7428,7 +7428,7 @@
         }
       }
     },
-    "If someone forces you to unlock Zero Enclave, enter this password instead." : {
+    "If someone forces you to unlock Private Vault, enter this password instead." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -7439,13 +7439,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si alguien te obliga a desbloquear Zero Enclave, introduce esta contraseña en su lugar."
+            "value" : "Si alguien te obliga a desbloquear Private Vault, introduce esta contraseña en su lugar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si quelqu’un te force à déverrouiller Zero Enclave, saisis ce mot de passe à la place."
+            "value" : "Si quelqu’un te force à déverrouiller Private Vault, saisis ce mot de passe à la place."
           }
         }
       }
@@ -10886,24 +10886,24 @@
         }
       }
     },
-    "Purchased. Thank you for supporting Zero Enclave." : {
+    "Purchased. Thank you for supporting Private Vault." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gekauft. Danke für die Unterstützung von Zero Enclave."
+            "value" : "Gekauft. Danke für die Unterstützung von Private Vault."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprado. Gracias por apoyar Zero Enclave."
+            "value" : "Comprado. Gracias por apoyar Private Vault."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acheté. Merci de soutenir Zero Enclave."
+            "value" : "Acheté. Merci de soutenir Private Vault."
           }
         }
       }
@@ -16702,95 +16702,95 @@
         }
       }
     },
-    "Zero Enclave" : {
+    "Private Vault" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave"
+            "value" : "Private Vault"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave"
+            "value" : "Private Vault"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave"
+            "value" : "Private Vault"
           }
         }
       }
     },
-    "Zero Enclave has no server and no tracking. Data leaves your device only through an export or encrypted through Enclave Link sync." : {
+    "Private Vault has no server and no tracking. Data leaves your device only through an export or encrypted through Enclave Link sync." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave hat keinen Server und kein Tracking. Daten verlassen dein Gerät nur über einen Export oder verschlüsselt über den Sync mit Enclave Link."
+            "value" : "Private Vault hat keinen Server und kein Tracking. Daten verlassen dein Gerät nur über einen Export oder verschlüsselt über den Sync mit Enclave Link."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave no tiene servidor ni rastreo. Los datos solo salen de tu dispositivo mediante una exportación o cifrados con la sincronización de Enclave Link."
+            "value" : "Private Vault no tiene servidor ni rastreo. Los datos solo salen de tu dispositivo mediante una exportación o cifrados con la sincronización de Enclave Link."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave n’a ni serveur ni pistage. Les données ne quittent ton appareil que par une exportation ou, chiffrées, via la synchronisation Enclave Link."
+            "value" : "Private Vault n’a ni serveur ni pistage. Les données ne quittent ton appareil que par une exportation ou, chiffrées, via la synchronisation Enclave Link."
           }
         }
       }
     },
-    "Zero Enclave Premium" : {
+    "Private Vault Premium" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave Premium"
+            "value" : "Private Vault Premium"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave Premium"
+            "value" : "Private Vault Premium"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave Premium"
+            "value" : "Private Vault Premium"
           }
         }
       }
     },
-    "Zero Enclave encrypts everything on this device before it goes to iCloud." : {
+    "Private Vault encrypts everything on this device before it goes to iCloud." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave verschlüsselt alles auf dem Gerät, bevor es hochgeladen wird."
+            "value" : "Private Vault verschlüsselt alles auf dem Gerät, bevor es hochgeladen wird."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave cifra todo en el dispositivo antes de enviarlo a iCloud."
+            "value" : "Private Vault cifra todo en el dispositivo antes de enviarlo a iCloud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave chiffre tout sur l’appareil avant l’envoi vers iCloud."
+            "value" : "Private Vault chiffre tout sur l’appareil avant l’envoi vers iCloud."
           }
         }
       }
     },
-    "Zero Enclave encrypts everything on your device before it is uploaded. In the cloud, your vault is encrypted exactly as it is on your device." : {
+    "Private Vault encrypts everything on your device before it is uploaded. In the cloud, your vault is encrypted exactly as it is on your device." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16801,40 +16801,40 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave lo cifra todo en tu dispositivo antes de subirlo. En la nube, tu bóveda está cifrada exactamente igual que en tu dispositivo."
+            "value" : "Private Vault lo cifra todo en tu dispositivo antes de subirlo. En la nube, tu bóveda está cifrada exactamente igual que en tu dispositivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave chiffre tout sur ton appareil avant l’envoi. Dans le cloud, ton coffre-fort est chiffré exactement comme sur ton appareil."
+            "value" : "Private Vault chiffre tout sur ton appareil avant l’envoi. Dans le cloud, ton coffre-fort est chiffré exactement comme sur ton appareil."
           }
         }
       }
     },
-    "Zero Enclave found vault files on this device that differ from what it recorded. Older files may have been put back, for example from a copy." : {
+    "Private Vault found vault files on this device that differ from what it recorded. Older files may have been put back, for example from a copy." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave hat auf diesem Gerät Tresordateien gefunden, die nicht zum gespeicherten Stand passen. Möglicherweise wurden ältere Dateien zurückgespielt, zum Beispiel aus einer Kopie."
+            "value" : "Private Vault hat auf diesem Gerät Tresordateien gefunden, die nicht zum gespeicherten Stand passen. Möglicherweise wurden ältere Dateien zurückgespielt, zum Beispiel aus einer Kopie."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave ha encontrado archivos de la bóveda en este dispositivo que no coinciden con lo que tenía registrado. Puede que se hayan restaurado archivos anteriores, por ejemplo desde una copia."
+            "value" : "Private Vault ha encontrado archivos de la bóveda en este dispositivo que no coinciden con lo que tenía registrado. Puede que se hayan restaurado archivos anteriores, por ejemplo desde una copia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave a trouvé sur cet appareil des fichiers du coffre-fort qui ne correspondent pas à ce qu’il avait enregistré. Des fichiers plus anciens ont peut-être été restaurés, par exemple depuis une copie."
+            "value" : "Private Vault a trouvé sur cet appareil des fichiers du coffre-fort qui ne correspondent pas à ce qu’il avait enregistré. Des fichiers plus anciens ont peut-être été restaurés, par exemple depuis une copie."
           }
         }
       }
     },
-    "Zero Enclave locks the vault immediately when you leave the app." : {
+    "Private Vault locks the vault immediately when you leave the app." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -16845,35 +16845,35 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave bloquea la bóveda en cuanto sales de la app."
+            "value" : "Private Vault bloquea la bóveda en cuanto sales de la app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave verrouille le coffre-fort dès que tu quittes l’app."
+            "value" : "Private Vault verrouille le coffre-fort dès que tu quittes l’app."
           }
         }
       }
     },
-    "Zero Enclave syncs while the app is open. iCloud finishes uploads in the background." : {
+    "Private Vault syncs while the app is open. iCloud finishes uploads in the background." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave synchronisiert, solange die App offen ist. iCloud lädt danach im Hintergrund fertig hoch."
+            "value" : "Private Vault synchronisiert, solange die App offen ist. iCloud lädt danach im Hintergrund fertig hoch."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave sincroniza mientras la app está abierta. iCloud termina las subidas en segundo plano."
+            "value" : "Private Vault sincroniza mientras la app está abierta. iCloud termina las subidas en segundo plano."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave synchronise tant que l’app est ouverte. iCloud termine les envois en arrière-plan."
+            "value" : "Private Vault synchronise tant que l’app est ouverte. iCloud termine les envois en arrière-plan."
           }
         }
       }

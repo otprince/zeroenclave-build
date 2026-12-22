@@ -11,12 +11,12 @@
       "localizations" : [
         {
           "description" : "All premium features, one-time purchase.",
-          "displayName" : "Zero Enclave Premium",
+          "displayName" : "Private Vault Premium",
           "locale" : "en_US"
         },
         {
           "description" : "Alle Premium-Funktionen, einmaliger Kauf.",
-          "displayName" : "Zero Enclave Premium",
+          "displayName" : "Private Vault Premium",
           "locale" : "de"
         }
       ],
@@ -31,7 +31,7 @@
       "localizations" : [
         {
           "description" : "All premium features, one-time purchase.",
-          "displayName" : "Zero Enclave Premium",
+          "displayName" : "Private Vault Premium",
           "locale" : "en_US"
         }
       ],

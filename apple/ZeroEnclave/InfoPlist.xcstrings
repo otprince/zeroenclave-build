@@ -62,25 +62,25 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Das Mikrofon zeichnet den Ton für Videos in Zero Enclave auf."
+            "value" : "Das Mikrofon zeichnet den Ton für Videos in Private Vault auf."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The microphone records sound for videos you take in Zero Enclave."
+            "value" : "The microphone records sound for videos you take in Private Vault."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El micrófono graba el sonido de los vídeos que haces en Zero Enclave."
+            "value" : "El micrófono graba el sonido de los vídeos que haces en Private Vault."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Le micro enregistre le son des vidéos que tu prends dans Zero Enclave."
+            "value" : "Le micro enregistre le son des vidéos que tu prends dans Private Vault."
           }
         }
       }
@@ -90,7 +90,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave saves a photo or video to your photo library only when you choose to export it from the vault."
+            "value" : "Private Vault saves a photo or video to your photo library only when you choose to export it from the vault."
           }
         },
         "de" : {
@@ -102,13 +102,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave solo guarda una foto o un vídeo en tu fototeca cuando decides exportarlo desde la bóveda."
+            "value" : "Private Vault solo guarda una foto o un vídeo en tu fototeca cuando decides exportarlo desde la bóveda."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave enregistre une photo ou une vidéo dans ta photothèque uniquement lorsque tu choisis de l’exporter depuis le coffre-fort."
+            "value" : "Private Vault enregistre une photo ou une vidéo dans ta photothèque uniquement lorsque tu choisis de l’exporter depuis le coffre-fort."
           }
         }
       }
@@ -118,25 +118,25 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave only uses your photo library to delete the originals you chose to remove after importing them into the vault."
+            "value" : "Private Vault only uses your photo library to delete the originals you chose to remove after importing them into the vault."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave greift nur auf die Fotomediathek zu, um Originale nach dem Import auf Wunsch zu löschen."
+            "value" : "Private Vault greift nur auf die Fotomediathek zu, um Originale nach dem Import auf Wunsch zu löschen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave solo usa tu fototeca para eliminar los originales que has decidido quitar tras importarlos a la bóveda."
+            "value" : "Private Vault solo usa tu fototeca para eliminar los originales que has decidido quitar tras importarlos a la bóveda."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zero Enclave utilise ta photothèque uniquement pour supprimer les originaux que tu as choisi de retirer après leur importation dans le coffre-fort."
+            "value" : "Private Vault utilise ta photothèque uniquement pour supprimer les originaux que tu as choisi de retirer après leur importation dans le coffre-fort."
           }
         }
       }

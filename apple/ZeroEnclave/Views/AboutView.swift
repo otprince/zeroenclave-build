@@ -2,23 +2,6 @@ import SwiftUI
 
 /// Version, license and contact. Links open outside the app; the app has no server of its own.
 struct AboutView: View {
-    static let supportMail = "support@zeroenclave.com"
-
-    /// Website pages in German or English, matching the app language.
-    enum Site {
-        static let base = URL(string: "https://zeroenclave.com")!
-
-        static var language: String {
-            Bundle.main.preferredLocalizations.first == "de" ? "de" : "en"
-        }
-
-        static var home: URL { base.appending(path: "\(language)/") }
-        static var openSource: URL { base.appending(path: "\(language)/open-source") }
-        static var privacy: URL {
-            base.appending(path: language == "de" ? "de/datenschutz" : "en/privacy")
-        }
-    }
-
     static var version: String {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
@@ -31,7 +14,7 @@ struct AboutView: View {
             Section {
                 VStack(spacing: 8) {
                     AppMark(size: 72)
-                    Text(verbatim: "Zero Enclave")
+                    Text(verbatim: "Private Vault")
                         .font(.title2.weight(.bold))
                     Text(verbatim: "Private by design.")
                         .font(.subheadline)
@@ -50,13 +33,10 @@ struct AboutView: View {
             }
 
             Section {
-                link("Support", systemName: "envelope.fill", detail: Self.supportMail,
-                     to: URL(string: "mailto:\(Self.supportMail)")!)
-                link("Website", systemName: "globe", detail: "zeroenclave.com", to: Site.home)
-                link("Source code", systemName: "chevron.left.forwardslash.chevron.right", to: Site.openSource)
-                link("Privacy policy", systemName: "hand.raised.fill", to: Site.privacy)
+                link("Community source code", systemName: "chevron.left.forwardslash.chevron.right",
+                     to: URL(string: "https://github.com/otprince/zeroenclave-build")!)
             } footer: {
-                Text("Zero Enclave has no server and no tracking. Data leaves your device only through an export or encrypted through Enclave Link sync.")
+                Text("Independent community build, not affiliated with the upstream publisher. Vault data stays on this device unless you export it.")
             }
         }
         .navigationTitle("About")

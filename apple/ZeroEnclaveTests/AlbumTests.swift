@@ -299,6 +299,7 @@ struct AlbumTests {
         #expect(!AlbumCode.matches("1234", "1235"))
     }
 
+    #if !ZE_COMMUNITY_BUILD
     @Test func albumsAreGatedByPremium() {
         let entitlements = Entitlements(defaults: defaults, trialStore: MemoryTrialStore(), extraSources: [])
         let gate = PremiumGate()
@@ -310,4 +311,5 @@ struct AlbumTests {
         #expect(gate.perform(.albums, entitlements: entitlements) { ran = true })
         #expect(!gate.isPresentingRequired && ran)
     }
+    #endif
 }

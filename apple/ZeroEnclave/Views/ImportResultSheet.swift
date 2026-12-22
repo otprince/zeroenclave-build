@@ -23,7 +23,7 @@ struct ImportResultSheet: View {
                         Toggle("Delete originals after import", isOn: $deleteOriginals)
                     } footer: {
                         Text(
-                            "Deleted photos stay in \"Recently Deleted\" in the Photos app for 30 days. Zero Enclave asks for photo library access only to do this."
+                            "Deleted photos stay in \"Recently Deleted\" in the Photos app for 30 days. Private Vault asks for photo library access only to do this."
                         )
                     }
                 }

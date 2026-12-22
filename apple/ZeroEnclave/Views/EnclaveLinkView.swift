@@ -73,7 +73,7 @@ struct EnclaveLinkView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("End-to-end encrypted")
                     .font(.headline)
-                Text("Zero Enclave encrypts everything on your device before it is uploaded. In the cloud, your vault is encrypted exactly as it is on your device.")
+                Text("Private Vault encrypts everything on your device before it is uploaded. In the cloud, your vault is encrypted exactly as it is on your device.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }

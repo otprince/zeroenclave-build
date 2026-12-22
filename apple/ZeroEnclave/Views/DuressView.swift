@@ -43,7 +43,7 @@ struct DuressView: View {
             }
             Section("How it works") {
                 step(1, "You set a second password, different from your master password.")
-                step(2, "If someone forces you to unlock Zero Enclave, enter this password instead.")
+                step(2, "If someone forces you to unlock Private Vault, enter this password instead.")
                 step(3, "The vault on this device is destroyed and an empty vault opens that looks like a new one.")
                 Text("Afterwards this password is the master password of the empty vault.")
                     .font(.footnote)

@@ -8,28 +8,44 @@ ZE_PREVIEW_CONDITIONS =
 
 // One switch for the app flavor: bundle ID, name and dev-only code (ZE_DEV) follow from it
 // together, so a build with the store bundle ID can never contain dev code. Builds are the
-// dev app by default; `make bump-build STORE=1` sets ZE_APP_FLAVOR = store in Local.xcconfig.
-ZE_APP_FLAVOR = dev
+// community flavor is the default in this fork; upstream dev/store flavors remain available.
+ZE_APP_FLAVOR = community
 ZE_BUNDLE_SUFFIX_dev = .dev
 ZE_BUNDLE_SUFFIX_store =
+ZE_BUNDLE_SUFFIX_community =
 ZE_BUNDLE_SUFFIX = $(ZE_BUNDLE_SUFFIX_$(ZE_APP_FLAVOR))
-ZE_DISPLAY_NAME_dev = Zero Enclave Dev
-ZE_DISPLAY_NAME_store = Zero Enclave
+ZE_BUNDLE_ID_dev = com.zeroenclave.app.dev
+ZE_BUNDLE_ID_store = com.zeroenclave.app
+ZE_BUNDLE_ID_community = com.privatevault.community
+ZE_BUNDLE_ID = $(ZE_BUNDLE_ID_$(ZE_APP_FLAVOR))
+ZE_DISPLAY_NAME_dev = Private Vault Dev
+ZE_DISPLAY_NAME_store = Private Vault
+ZE_DISPLAY_NAME_community = Private Vault
 ZE_DISPLAY_NAME = $(ZE_DISPLAY_NAME_$(ZE_APP_FLAVOR))
 ZE_DEV_CONDITIONS_dev = ZE_DEV
 ZE_DEV_CONDITIONS_store =
+ZE_DEV_CONDITIONS_community =
 ZE_DEV_CONDITIONS = $(ZE_DEV_CONDITIONS_$(ZE_APP_FLAVOR))
 
-// In-app purchases (ZE_PURCHASES): on in both apps since 2026.12.2. Until the Early Bird cutoff
-// the store app offers the free trial, afterwards the one-time purchase (decided at runtime).
+// StoreKit purchases are disabled in the community flavor; upstream dev/store flavors retain their settings.
 ZE_PURCHASE_CONDITIONS_dev = ZE_PURCHASES
 ZE_PURCHASE_CONDITIONS_store = ZE_PURCHASES
+ZE_PURCHASE_CONDITIONS_community =
 ZE_PURCHASE_CONDITIONS = $(ZE_PURCHASE_CONDITIONS_$(ZE_APP_FLAVOR))
 
-// Enclave Link (ZE_LINK) in both flavors; iCloud container `iCloud.<bundle id>`.
-ZE_LINK_CONDITIONS = ZE_LINK
+// Enclave Link is disabled in the community flavor; upstream dev/store flavors retain their settings.
+ZE_LINK_CONDITIONS_dev = ZE_LINK
+ZE_LINK_CONDITIONS_store = ZE_LINK
+ZE_LINK_CONDITIONS_community =
+ZE_LINK_CONDITIONS = $(ZE_LINK_CONDITIONS_$(ZE_APP_FLAVOR))
 ZE_ENTITLEMENTS = ZeroEnclave/ZeroEnclave.entitlements
 
-SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) $(ZE_PREVIEW_CONDITIONS) $(ZE_DEV_CONDITIONS) $(ZE_PURCHASE_CONDITIONS) $(ZE_LINK_CONDITIONS)
+ZE_COMMUNITY_CONDITIONS_community = ZE_COMMUNITY_BUILD
+ZE_COMMUNITY_CONDITIONS_dev =
+ZE_COMMUNITY_CONDITIONS_store =
+ZE_COMMUNITY_CONDITIONS = $(ZE_COMMUNITY_CONDITIONS_$(ZE_APP_FLAVOR))
+
+// The community build is a standalone local build: no StoreKit purchase gate and no Enclave Link.
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) $(ZE_PREVIEW_CONDITIONS) $(ZE_DEV_CONDITIONS) $(ZE_PURCHASE_CONDITIONS) $(ZE_LINK_CONDITIONS) $(ZE_COMMUNITY_CONDITIONS)
 
 #include? "Local.xcconfig"
