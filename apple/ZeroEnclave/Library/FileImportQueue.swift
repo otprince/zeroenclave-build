@@ -4,9 +4,9 @@ import UniformTypeIdentifiers
 
 /// Coordinates a Files pick for the vault.
 ///
-/// The picker itself is presented by `DocumentPickerHost` straight onto whatever is on screen, so
-/// neither a lock nor a SwiftUI presentation teardown can leave it up with a dead "Open" button.
-/// `isPresenting` is the one signal `RootView` watches to open it.
+/// The picker is presented by `RootView` (it outlives lock and unlock) as a plain
+/// `UIDocumentPickerViewController`, so neither a lock nor a SwiftUI presentation teardown can
+/// leave it on screen with a dead "Open" button.
 @Observable
 final class FileImportQueue {
     /// Where a pick lands: a folder in Documents, or an album in the library.
@@ -32,8 +32,9 @@ final class FileImportQueue {
         guard !isPresenting else { return }
         self.target = target
         // The button that asks sits in a menu that is still dismissing; presenting during that
-        // dismissal hands the picker a presentation that never finishes. One short beat is enough.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { [weak self] in
+        // dismissal hands the picker a presentation that never finishes, so the sheet waits for
+        // the menu to go.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
             self?.isPresenting = true
         }
     }
