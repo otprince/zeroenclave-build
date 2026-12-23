@@ -17,6 +17,8 @@ final class FileImportQueue {
 
     /// Set once the picker should open; cleared when it comes back.
     var isPresenting = false
+    /// True when the picker has to travel in a sheet: the direct presentation found the screen busy.
+    var needsSheet = false
     /// What the picker is for. Kept until the pick comes back, so the picker is never reconfigured
     /// mid-flight.
     private(set) var target: Target?
@@ -34,7 +36,7 @@ final class FileImportQueue {
         // The button that asks sits in a menu that is still dismissing; presenting during that
         // dismissal hands the picker a presentation that never finishes, so the sheet waits for
         // the menu to go.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
             self?.isPresenting = true
         }
     }
@@ -49,6 +51,7 @@ final class FileImportQueue {
     func receive(_ urls: [URL]) {
         let destination = target
         isPresenting = false
+        needsSheet = false
         guard !urls.isEmpty else { return }
         pendingURLs = urls
         pendingTarget = destination
@@ -56,6 +59,7 @@ final class FileImportQueue {
 
     func cancel() {
         isPresenting = false
+        needsSheet = false
     }
 
     /// Hands the waiting pick over and clears it.

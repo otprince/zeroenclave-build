@@ -16,9 +16,10 @@ struct RootView: View {
             Theme.canvas.ignoresSafeArea()
             content
         }
+        // Fallback carrier: used only when the picker could not take the screen by itself.
         .sheet(
             isPresented: Binding(
-                get: { fileImports.isPresenting },
+                get: { fileImports.isPresenting && fileImports.needsSheet },
                 set: { if !$0 { fileImports.cancel() } })
         ) {
             PDFDocumentPicker(
@@ -29,14 +30,25 @@ struct RootView: View {
                 .privacyCover()
         }
         .onChange(of: fileImports.isPresenting) { _, presenting in
+            guard presenting else { return }
             // Browsing Files counts as activity: the user is working in the app, not away from it.
-            if presenting { vault.noteActivity() }
+            vault.noteActivity()
+            // Straight onto the screen, with no sheet animation in front of it.
+            let tookScreen = DocumentPickerHost.shared.present(
+                contentTypes: fileImports.pickerTypes,
+                onPick: { fileImports.receive($0) },
+                onCancel: { fileImports.cancel() })
+            if !tookScreen { fileImports.needsSheet = true }
         }
         // Files → share → Private Vault: a second way in that does not touch the picker at all.
         .onOpenURL { url in fileImports.receiveExternal([url]) }
         .privacyCover(isEnabled: vault.state.needsPrivacyCover)
         .tint(Theme.mint)
         .onChange(of: scenePhase) { _, phase in
+            // File names must not sit above the lock screen or in an app-switcher snapshot.
+            if phase != .active, DocumentPickerHost.shared.dismissAfterSettling() {
+                fileImports.cancel()
+            }
             if phase == .background { vault.lockIfNeeded() }
             #if ZE_LINK
                 // Passes run while the app is open, one more after it closes; iCloud finishes
