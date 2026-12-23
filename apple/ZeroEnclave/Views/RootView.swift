@@ -33,12 +33,14 @@ struct RootView: View {
             guard presenting else { return }
             // Browsing Files counts as activity: the user is working in the app, not away from it.
             vault.noteActivity()
-            // Straight onto the screen, with no sheet animation in front of it.
-            let tookScreen = DocumentPickerHost.shared.present(
-                contentTypes: fileImports.pickerTypes,
-                onPick: { fileImports.receive($0) },
-                onCancel: { fileImports.cancel() })
-            if !tookScreen { fileImports.needsSheet = true }
+            // Straight onto the screen, at once, with no sheet animation in front of it.
+            if openPicker(fileImports) { return }
+            // The menu that holds the button may still be dismissing. One more try as it goes, and
+            // only then the sheet.
+            Task { @MainActor in
+                try? await Task.sleep(for: .milliseconds(120))
+                if !openPicker(fileImports) { fileImports.needsSheet = true }
+            }
         }
         // Files → share → Private Vault: a second way in that does not touch the picker at all.
         .onOpenURL { url in fileImports.receiveExternal([url]) }
@@ -68,6 +70,15 @@ struct RootView: View {
         ) { _ in
             vault.lockIfNeeded()
         }
+    }
+
+    /// Opens the Files picker on the screen itself; false means the screen was busy.
+    @MainActor
+    private func openPicker(_ queue: FileImportQueue) -> Bool {
+        DocumentPickerHost.shared.present(
+            contentTypes: queue.pickerTypes,
+            onPick: { queue.receive($0) },
+            onCancel: { queue.cancel() })
     }
 
     @ViewBuilder

@@ -33,12 +33,8 @@ final class FileImportQueue {
     func request(_ target: Target) {
         guard !isPresenting else { return }
         self.target = target
-        // The button that asks sits in a menu that is still dismissing; presenting during that
-        // dismissal hands the picker a presentation that never finishes, so the sheet waits for
-        // the menu to go.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { [weak self] in
-            self?.isPresenting = true
-        }
+        // No wait: the presenter tries at once and retries once if the screen is still busy.
+        isPresenting = true
     }
 
     /// A file handed over by another app (Files → share, Photos → share): it is a Documents pick by

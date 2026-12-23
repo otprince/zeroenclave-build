@@ -36,9 +36,16 @@ final class DocumentPickerHost: NSObject, UIDocumentPickerDelegate {
         picker.allowsMultipleSelection = true
         picker.shouldShowFileExtensions = true
         picker.delegate = self
+        host.present(picker, animated: true)
+        // UIKit accepts a presentation only when nothing else is in flight. If it did not take the
+        // picker, say so and leave the screen untouched, so the caller can try again or use a sheet.
+        guard host.presentedViewController === picker else {
+            self.onPick = nil
+            self.onCancel = nil
+            return false
+        }
         self.picker = picker
         openedAt = Date()
-        host.present(picker, animated: true)
         return true
     }
 
